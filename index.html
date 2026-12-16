@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <title>NEXUS VPS PANEL</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="login" class="login-screen">
+    <div class="login-card">
+      <div class="logo">NEXUS<span>.</span></div>
+      <p class="muted">VPS CONTROL CENTER</p>
+      <h2>Welcome Back</h2>
+      <label for="username">Username</label>
+      <input id="username" value="admin" autocomplete="username">
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter any demo password">
+      <button class="primary full" id="loginBtn">LOGIN TO PANEL</button>
+      <small>Demo login · Use any password</small>
+    </div>
+  </div>
+
+  <div id="app" class="layout hidden">
+    <aside class="sidebar">
+      <div class="logo">NEXUS<span>.</span></div>
+      <p class="side-label">MAIN MENU</p>
+      <button class="nav active" data-page="overview">▦ Overview</button>
+      <button class="nav" data-page="servers">▣ Server Control</button>
+      <button class="nav" data-page="nginx">◈ Nginx Manager</button>
+      <div class="side-bottom">
+        <span class="online-dot"></span> Demo Environment
+        <button id="logoutBtn" class="logout">↪ Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard Overview</h2>
+          <p class="muted">Welcome to your control center.</p>
+        </div>
+        <div class="profile"><span class="online-dot"></span> ADMIN</div>
+      </header>
+
+      <div class="demo-banner">⚠ DEMO MODE — No real VPS is connected.</div>
+
+      <section id="overview" class="page">
+        <div class="welcome">
+          <div><p class="muted">NEXUS CONTROL CENTER</p>
+            <h1>Manage your server.</h1>
+            <p class="muted">Your hosting dashboard, all in one place.</p>
+          </div>
+          <div class="welcome-icon">⌘</div>
+        </div>
+
+        <div class="stats">
+          <article class="stat">
+            <p>CPU USAGE</p><h2>24<span>%</span></h2>
+            <div class="bar"><i style="width:24%"></i></div>
+            <small>Sample metric</small>
+          </article>
+          <article class="stat">
+            <p>RAM USAGE</p><h2>3.2<span> GB</span></h2>
+            <div class="bar purple"><i style="width:40%"></i></div>
+            <small>3.2 GB / 8 GB · Sample</small>
+          </article>
+          <article class="stat">
+            <p>DISK USAGE</p><h2>42<span>%</span></h2>
+            <div class="bar cyan"><i style="width:42%"></i></div>
+            <small>Sample metric</small>
+          </article>
+          <article class="stat">
+            <p>SERVER STATUS</p><h2 class="green" id="overviewStatus">ONLINE</h2>
+            <small id="uptime">Demo server running</small>
+          </article>
+        </div>
+
+        <div class="grid-two">
+          <article class="panel">
+            <div class="panel-head"><h3>Server Information</h3><span class="tag">DEMO</span></div>
+            <div class="info-row"><span>Hostname</span><b>nexus-demo</b></div>
+            <div class="info-row"><span>Operating System</span><b>Ubuntu (sample)</b></div>
+            <div class="info-row"><span>Web Server</span><b>Nginx (sample)</b></div>
+            <div class="info-row"><span>Region</span><b>Not connected</b></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><h3>Quick Actions</h3></div>
+            <button class="action" data-action="start">▶ Start Server</button>
+            <button class="action" data-action="stop">■ Stop Server</button>
+            <button class="action" data-action="restart">↻ Restart Server</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="servers" class="page hidden">
+        <div class="panel">
+          <div class="panel-head"><h3>Server Control</h3><span class="tag">SIMULATED</span></div>
+          <div class="server-card">
+            <div><h2>nexus-demo</h2><p class="muted">Ubuntu VPS · Demo instance</p></div>
+            <span id="serverBadge" class="status">● ONLINE</span>
+          </div>
+          <div class="controls">
+            <button class="primary" data-action="start">▶ Start</button>
+            <button class="danger" data-action="stop">■ Stop</button>
+            <button class="secondary" data-action="restart">↻ Restart</button>
+          </div>
+          <p class="muted note">These buttons only change the sample dashboard status. They do not control a real server.</p>
+        </div>
+      </section>
+
+      <section id="nginx" class="page hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <div><h3>Nginx Virtual Hosts</h3><p class="muted">Manage demo website entries.</p></div>
+            <button class="primary" id="addHost">+ Add Host</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>DOMAIN</th><th>STATUS</th><th>ACTION</th></tr></thead>
+              <tbody id="hostList"></tbody>
+            </table>
+          </div>
+          <p class="muted note">Demo entries only. No Nginx configuration is changed.</p>
+        </div>
+      </section>
+
+      <footer>© 2026 NEXUS VPS PANEL · Demo Dashboard</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
